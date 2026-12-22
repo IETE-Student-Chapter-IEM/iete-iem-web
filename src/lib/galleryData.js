@@ -1,5 +1,3 @@
-// Placeholder photos only — 3-5 per event, all 16:9 (800x450).
-// Swap each `photos` array for real URLs once you upload the actual folders.
 const ph = (slug, n) =>
   Array.from(
     { length: n },

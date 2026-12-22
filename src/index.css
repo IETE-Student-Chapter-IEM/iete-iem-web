@@ -1,38 +1,235 @@
 @import "tailwindcss";
-@tailwind utilities;
 
 @theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman",
+    serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
 
-  --color-brand-primary: #064e3b; /* Deep Green */
-  --color-brand-accent: #059669; /* Emerald Accent */
-  --color-brand-tint: #f0fdf4; /* Soft Mint Background Tint */
-  --color-brand-border: #a7f3d0; /* Light Emerald Border */
-}
+  /* Core brand palette — forest, emerald, warm off-white */
+  --color-forest-950: #05231a;
+  --color-forest-900: #082f23;
+  --color-forest-800: #0b3d2d;
+  --color-forest-700: #0f4f3a;
+  --color-forest-600: #146247;
+  --color-emerald-brand: #1c8a54;
+  --color-emerald-bright: #2ba56c;
+  --color-mint-50: #f5f9f5;
+  --color-mint-100: #eaf2eb;
+  --color-mint-200: #d8e7dc;
+  --color-paper: #f7f5ef;
+  --color-paper-dark: #efebe1;
+  --color-ink: #14211b;
+  --color-slate-soft: #56655d;
+  --color-gold: #a97a26;
 
-body {
-  background-color: var(--color-brand-tint);
-  color: #1e293b;
+  /* Legacy aliases kept for compatibility */
+  --color-brand-primary: #082f23;
+  --color-brand-accent: #1c8a54;
+  --color-brand-tint: #f7f5ef;
+  --color-brand-border: #cfe2d5;
 }
 
 @layer base {
-  /* Enable smooth scrolling globally */
   html {
-    scroll-behavior: smooth;
-    /* Extra clearance for the 76px fixed Navbar */
-    scroll-padding-top: 80px;
+    /* Smooth scrolling is handled in JS (see src/lib/scroll.js). A global
+       scroll-behavior:smooth here makes Chromium cancel long programmatic
+       scrollIntoView calls on their first run. */
+    scroll-padding-top: 92px;
+    -webkit-text-size-adjust: 100%;
   }
 
-  /* Prevent horizontal scrollbars from mobile menus */
   body {
-    overflow-x: hidden;
-    color: #0f172a;
-    background-color: #ffffff;
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: #1c8a54;
+    color: #ffffff;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1c8a54;
+    outline-offset: 3px;
+  }
+
+  img {
+    -webkit-user-drag: none;
   }
 }
 
-/* Optional: Smooth scrolling fallbacks for Safari/older browsers */
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Slim, discreet desktop scrollbar */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1eee6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b9c9be;
+    border: 2px solid #f1eee6;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7fa08c;
+  }
+}
+
+/* Technical backdrop helpers */
+.tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(8, 47, 35, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(8, 47, 35, 0.065) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.tech-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 40%,
+    #000 25%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 40%,
+    #000 25%,
+    transparent 100%
+  );
+}
+
+@keyframes tech-node-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes tech-trace-drift {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes tech-float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.tech-node {
+  animation: tech-node-pulse 4.2s ease-in-out infinite;
+}
+
+.tech-trace {
+  stroke-dasharray: 5 11;
+  animation: tech-trace-drift 3.2s linear infinite;
+}
+
+.tech-float {
+  animation: tech-float-soft 7s ease-in-out infinite;
+}
+
+.hero-progress {
+  transform-origin: left;
+  animation: hero-progress var(--slide-duration, 4500ms) linear forwards;
+}
+
+/* Device-style corner ticks */
+.corner-ticks::before,
+.corner-ticks::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.corner-ticks::before {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+}
+
+.corner-ticks::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .tech-node,
+  .tech-trace,
+  .tech-float,
+  .hero-progress {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }

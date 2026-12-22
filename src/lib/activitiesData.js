@@ -1,5 +1,3 @@
-// activitiesData.js
-
 export const activitiesData = [
   {
     year: "2025–2026",
